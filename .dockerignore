@@ -1,8 +1,8 @@
-/target
-/.git
-.gitignore
+/client/node_modules
 .dockerignore
-/tests
+.gitignore
 /scripts
-/static/dist
+/target
+/build
+/.git
 .env

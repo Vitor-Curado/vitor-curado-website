@@ -45,19 +45,6 @@ impl CorsConfig {
 }
 
 #[derive(Debug, Clone, Deserialize)]
-pub struct SecurityConfig {
-    pub cache_control: String,
-    pub content_security_policy: String,
-    pub hsts_enabled: bool,
-}
-
-impl SecurityConfig {
-    pub fn from_env() -> AppResult<Self> {
-        envy::from_env().map_err(AppError::Config)
-    }
-}
-
-#[derive(Debug, Clone, Deserialize)]
 pub struct SessionConfig {
     pub duration_hours: i64,
 }
@@ -74,7 +61,6 @@ pub struct Config {
     pub database: DatabaseConfig,
     pub cors: CorsConfig,
     pub session: SessionConfig,
-    pub security: SecurityConfig,
 }
 
 impl Config {
@@ -84,7 +70,6 @@ impl Config {
             database: DatabaseConfig::from_env()?,
             cors: CorsConfig::from_env()?,
             session: SessionConfig::from_env()?,
-            security: SecurityConfig::from_env()?,
         })
     }
 }

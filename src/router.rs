@@ -3,7 +3,6 @@ use crate::{
     logging::apply_logging,
     metrics::{init_metrics, metrics_endpoint, record_http_metrics},
     routes::{protected_routes, public_routes},
-    security::apply_security_headers,
     state::AppState,
 };
 use axum::{Extension, Router, middleware::from_fn, routing::get};
@@ -19,16 +18,16 @@ use tower_sessions_sqlx_store::PostgresStore;
 pub fn app(state: AppState, session_store: PostgresStore) -> Router {
     let config = &state.config;
 
-    let media_service = ServeDir::new("media")
+    let media_service = ServeDir::new("build/media")
         .precompressed_br()
         .precompressed_gzip();
-    let dist_service = ServeDir::new("dist")
+    let vite_service = ServeDir::new("build/Vite")
         .precompressed_br()
         .precompressed_gzip();
-    let contact_service = ServeDir::new("static/contact")
+    let contact_service = ServeDir::new("build/contact")
         .precompressed_br()
         .precompressed_gzip();
-    let docs_service = ServeDir::new("static/docs/")
+    let docs_service = ServeDir::new("build/docs/")
         .redirect_path_prefix("/docs")
         .precompressed_br()
         .precompressed_gzip();
@@ -49,14 +48,14 @@ pub fn app(state: AppState, session_store: PostgresStore) -> Router {
         .merge(public_routes())
         .merge(protected_routes(state.clone()))
         .route("/metrics", get(metrics_endpoint))
-        .route_service("/robots.txt", ServeFile::new("static/robots.txt"))
+        .route_service("/robots.txt", ServeFile::new("build/robots.txt"))
         .route_service(
             "/.well-known/security.txt",
-            ServeFile::new("static/.well-known/security.txt"),
+            ServeFile::new("build/.well-known/security.txt"),
         )
         .layer(session_layer)
         .nest_service("/media", media_service)
-        .nest_service("/dist", dist_service)
+        .nest_service("/dist", vite_service)
         .nest_service("/contact", contact_service)
         .nest_service("/docs", docs_service)
         .layer(CompressionLayer::new().br(true).gzip(true).deflate(true))
@@ -65,7 +64,6 @@ pub fn app(state: AppState, session_store: PostgresStore) -> Router {
         .layer(Extension(metrics_handle))
         .with_state(state.clone());
 
-    router = apply_security_headers(router, config);
     router = apply_logging(router, config);
     router = apply_cors(router, config);
     router = router.layer(from_fn(record_http_metrics));

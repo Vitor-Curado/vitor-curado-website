@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
 
   build: {
-    outDir: "../dist",
+    outDir: "../build/Vite",
     emptyOutDir: true,
     manifest: true,
   },

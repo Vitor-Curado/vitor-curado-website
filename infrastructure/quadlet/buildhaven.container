@@ -1,9 +1,9 @@
 [Unit]
-Description=BuildHaven application
+Description=Vitor Curado's website
 
 [Container]
-ContainerName=buildhaven
-Image=ghcr.io/vitor-curado/buildhaven:arm64
+ContainerName=vitor-curado-website
+Image=ghcr.io/vitor-curado/vitor-curado-website:arm64
 Network=buildhaven.network
 EnvironmentFile=/etc/BuildHaven/.env
 PublishPort=3000:3000

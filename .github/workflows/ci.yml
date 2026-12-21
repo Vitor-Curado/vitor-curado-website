@@ -25,16 +25,20 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
       - name: Format code
         run: cargo fmt --all -- --check
       - name: Run Clippy
         run: cargo clippy
-      #- name: Build assets
-        #run: cargo run --release --bin assets
-      #- name: Build application
-        #run: cargo build --release
+      - name: Build application
+        run: scripts/build.sh
   publish:
     name: Build & Publish Image
     runs-on: ubuntu-24.04-arm
@@ -49,13 +53,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
       - name: Extract application version
         id: version
         run: |
-          VERSION=$(cargo metadata --no-deps --format-version 1 \
-            | jq -r '.packages[] | select(.name == "buildhaven") | .version')
-
+          VERSION=$(scripts/get-version.sh)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Log in to GitHub Container Registry

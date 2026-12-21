@@ -64,9 +64,9 @@ pub mod locales {
 }
 
 pub mod paths {
-    pub const DIST: &str = "dist";
-    pub const CSS: &str = "static/css";
-    pub const VITE_MANIFEST: &str = "dist/.vite/manifest.json";
+    pub const VITE: &str = "build/Vite";
+    pub const CSS: &str = "build/static/css";
+    pub const VITE_MANIFEST: &str = "build/Vite/.vite/manifest.json";
 }
 
 pub mod errors {

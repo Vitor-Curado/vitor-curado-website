@@ -95,7 +95,7 @@ impl Assets {
     }
 
     fn write_static_page<T: Template>(&self, route: &str, template: T) -> AppResult<()> {
-        let directory = format!("static/{route}");
+        let directory = format!("build/{route}");
         fs::create_dir_all(&directory)?;
         let html = template.render()?;
         fs::write(format!("{directory}/index.html"), html)?;
