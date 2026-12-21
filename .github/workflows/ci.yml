@@ -39,6 +39,14 @@ jobs:
         run: cargo clippy
       - name: Build application
         run: scripts/build.sh
+      - name: Upload static build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-static
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
+          include-hidden-files: true
   publish:
     name: Build & Publish Image
     runs-on: ubuntu-24.04-arm
