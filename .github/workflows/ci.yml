@@ -154,3 +154,4 @@ jobs:
           aws s3 cp website-static/ \
             s3://vitor-curado-deployments-149828426198-ca-central-1-an/releases/sha-${GITHUB_SHA}/static/ \
             --recursive
+
