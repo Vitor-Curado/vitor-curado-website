@@ -88,9 +88,9 @@ jobs:
           platforms: linux/arm64
 
           tags: |
-            ghcr.io/vitor-curado/buildhaven:${{ steps.version.outputs.version }}
-            ghcr.io/vitor-curado/buildhaven:arm64
-            ghcr.io/vitor-curado/buildhaven:sha-${{ github.sha }}
+            ghcr.io/vitor-curado/vitor-curado-website:${{ steps.version.outputs.version }}
+            ghcr.io/vitor-curado/vitor-curado-website:arm64
+            ghcr.io/vitor-curado/vitor-curado-website:sha-${{ github.sha }}
 
           build-args: |
             VERSION=${{ steps.version.outputs.version }}
