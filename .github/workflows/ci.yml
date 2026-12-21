@@ -112,6 +112,38 @@ jobs:
         with:
           name: website-static
           path: website-static
+      - name: Inspect GitHub OIDC claims
+        env:
+          AUDIENCE: sts.amazonaws.com
+        run: |
+          TOKEN_JSON=$(curl -fsS \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${AUDIENCE}")
+
+          ID_TOKEN=$(jq -r '.value' <<< "$TOKEN_JSON")
+
+          PAYLOAD=$(printf '%s' "$ID_TOKEN" \
+            | cut -d. -f2 \
+            | tr '_-' '/+')
+
+          case $((${#PAYLOAD} % 4)) in
+            2) PAYLOAD="${PAYLOAD}==" ;;
+            3) PAYLOAD="${PAYLOAD}=" ;;
+          esac
+
+          printf '%s' "$PAYLOAD" \
+            | base64 --decode \
+            | jq '{
+                iss,
+                aud,
+                sub,
+                repository,
+                repository_id,
+                repository_owner,
+                repository_owner_id,
+                ref,
+                event_name
+              }'
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
