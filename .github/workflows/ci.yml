@@ -95,3 +95,30 @@ jobs:
           build-args: |
             VERSION=${{ steps.version.outputs.version }}
             VCS_REF=${{ github.sha }}
+  upload:
+    name: Upload Static Assets
+    runs-on: ubuntu-24.04-arm
+    needs: check
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Download static build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: website-static
+          path: website-static
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::149828426198:role/WebsiteDeploymentArtifactUpload
+          aws-region: ca-central-1
+      - name: Upload static files to S3
+        run: |
+          aws s3 cp website-static/ \
+            s3://vitor-curado-deployments-149828426198-ca-central-1-an/releases/sha-${GITHUB_SHA}/static/ \
+            --recursive
