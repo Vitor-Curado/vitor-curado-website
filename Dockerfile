@@ -48,13 +48,14 @@ ARG VCS_REF
 ARG DESCRIPTION
 ARG REPOSITORY
 
-LABEL org.opencontainers.image.title="BuildHaven" \
+LABEL org.opencontainers.image.title="Vitor Curado's website" \
     org.opencontainers.image.description="${DESCRIPTION}" \
     org.opencontainers.image.version="${VERSION}" \
     org.opencontainers.image.revision="${VCS_REF}" \
     org.opencontainers.image.source="${REPOSITORY}"
 
 COPY --from=builder /app/target/release/vitor-curado-website .
+COPY --from=builder /app/build/Vite/.vite/manifest.json ./build/Vite/.vite/manifest.json
 
 RUN useradd -m nonroot
 USER nonroot:nonroot

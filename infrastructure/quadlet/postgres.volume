@@ -1,5 +1,5 @@
 [Unit]
-Description=BuildHaven PostgreSQL data volume
+Description=Vitor Curado's website PostgreSQL data volume
 
 [Volume]
-VolumeName=buildhaven-postgres-data
+VolumeName=website-postgres-data

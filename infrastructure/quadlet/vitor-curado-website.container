@@ -3,10 +3,10 @@ Description=Vitor Curado's website
 
 [Container]
 ContainerName=vitor-curado-website
-Image=ghcr.io/vitor-curado/vitor-curado-website:arm64
-Network=buildhaven.network
-EnvironmentFile=/etc/BuildHaven/.env
-PublishPort=3000:3000
+Image=ghcr.io/vitor-curado/vitor-curado-website:sha-b2c7d74ecd5eee06fa25b5ef7613fbb67f4aa85f
+Network=website.network
+EnvironmentFile=/etc/vitor-curado-website/.env
+PublishPort=127.0.0.1:3000:3000
 
 [Service]
 Environment=REGISTRY_AUTH_FILE=/root/.config/containers/auth.json

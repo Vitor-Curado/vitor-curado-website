@@ -15,12 +15,8 @@ pub async fn build_listener_and_app() -> AppResult<(TcpListener, axum::Router)> 
     session_store.migrate().await?;
     let assets = Arc::new(Assets::new()?);
     let state = AppState::new(db_pool, config, assets);
-
     let port = state.config.app.port;
-
     let listener = TcpListener::bind(("0.0.0.0", port)).await?;
-
     let app = app(state, session_store);
-
     Ok((listener, app))
 }
