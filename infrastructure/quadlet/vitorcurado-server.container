@@ -3,9 +3,9 @@ Description=Vitor Curado's website
 
 [Container]
 ContainerName=vitor-curado-website
-Image=ghcr.io/vitor-curado/vitor-curado-website:sha-b2c7d74ecd5eee06fa25b5ef7613fbb67f4aa85f
-Network=website.network
-EnvironmentFile=/etc/vitor-curado-website/.env
+Image=ghcr.io/vitor-curado/vitorcurado-server:sha-06be78f5f565e1f4128cd62319cb0a121fd24c6e
+Network=server.network
+EnvironmentFile=/etc/vitorcurado-server/.env
 PublishPort=127.0.0.1:3000:3000
 
 [Service]

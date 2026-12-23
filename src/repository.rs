@@ -174,6 +174,28 @@ pub async fn get_tag_by_slug(pool: &PgPool, slug: &str) -> Result<Option<Tag>, s
 
 // *** User-related stuff ***
 
+pub async fn create_user(
+    pool: &PgPool,
+    username: &str,
+    email: &str,
+    password_hash: &str,
+) -> Result<User, sqlx::Error> {
+    let id = Uuid::now_v7();
+
+    let user = sqlx::query_file_as!(
+        User,
+        "sql/queries/users/create-user.sql",
+        id,
+        username,
+        email,
+        password_hash
+    )
+    .fetch_one(pool)
+    .await?;
+
+    Ok(user)
+}
+
 pub async fn find_user_by_email(pool: &PgPool, email: &str) -> Result<Option<User>, sqlx::Error> {
     let user = sqlx::query_file_as!(User, "sql/queries/users/find-user-by-email.sql", email,)
         .fetch_optional(pool)

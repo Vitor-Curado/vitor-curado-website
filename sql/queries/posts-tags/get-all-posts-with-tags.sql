@@ -10,12 +10,12 @@ SELECT
     p.created_at,
     p.updated_at,
 
-    t.id AS tag_id,
-    t.name AS tag_name,
-    t.slug AS tag_slug,
-    t.created_at AS tag_created_at,
-    t.colour AS tag_colour,
-    t.published AS tag_published
+    t.id AS "tag_id?",
+    t.name AS "tag_name?",
+    t.slug AS "tag_slug?",
+    t.created_at AS "tag_created_at?",
+    t.colour AS "tag_colour?",
+    t.published AS "tag_published?"
 
 FROM posts p
 LEFT JOIN posts_tags pt

@@ -54,7 +54,7 @@ LABEL org.opencontainers.image.title="Vitor Curado's website" \
     org.opencontainers.image.revision="${VCS_REF}" \
     org.opencontainers.image.source="${REPOSITORY}"
 
-COPY --from=builder /app/target/release/vitor-curado-website .
+COPY --from=builder /app/target/release/vitorcurado-server .
 COPY --from=builder /app/build/Vite/.vite/manifest.json ./build/Vite/.vite/manifest.json
 
 RUN useradd -m nonroot
@@ -62,4 +62,4 @@ USER nonroot:nonroot
 
 EXPOSE 3000
 
-CMD ["./vitor-curado-website"]
+CMD ["./vitorcurado-server"]

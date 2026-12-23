@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT\n    p.id,\n    p.title,\n    p.meta_description,\n    p.slug,\n    p.content,\n    p.status,\n    p.views,\n    p.published_at,\n    p.created_at,\n    p.updated_at,\n\n    t.id AS tag_id,\n    t.name AS tag_name,\n    t.slug AS tag_slug,\n    t.created_at AS tag_created_at,\n    t.colour AS tag_colour,\n    t.published AS tag_published\n\nFROM posts p\nLEFT JOIN posts_tags pt\n    ON p.id = pt.post_id\nLEFT JOIN tags t\n    ON pt.tag_id = t.id\n\nORDER BY p.created_at DESC, p.id, t.name;\n",
+  "query": "SELECT\n    p.id,\n    p.title,\n    p.meta_description,\n    p.slug,\n    p.content,\n    p.status,\n    p.views,\n    p.published_at,\n    p.created_at,\n    p.updated_at,\n\n    t.id AS \"tag_id?\",\n    t.name AS \"tag_name?\",\n    t.slug AS \"tag_slug?\",\n    t.created_at AS \"tag_created_at?\",\n    t.colour AS \"tag_colour?\",\n    t.published AS \"tag_published?\"\n\nFROM posts p\nLEFT JOIN posts_tags pt\n    ON p.id = pt.post_id\nLEFT JOIN tags t\n    ON pt.tag_id = t.id\n\nORDER BY p.created_at DESC, p.id, t.name;\n",
   "describe": {
     "columns": [
       {
@@ -55,32 +55,32 @@
       },
       {
         "ordinal": 10,
-        "name": "tag_id",
+        "name": "tag_id?",
         "type_info": "Uuid"
       },
       {
         "ordinal": 11,
-        "name": "tag_name",
+        "name": "tag_name?",
         "type_info": "Text"
       },
       {
         "ordinal": 12,
-        "name": "tag_slug",
+        "name": "tag_slug?",
         "type_info": "Text"
       },
       {
         "ordinal": 13,
-        "name": "tag_created_at",
+        "name": "tag_created_at?",
         "type_info": "Timestamptz"
       },
       {
         "ordinal": 14,
-        "name": "tag_colour",
+        "name": "tag_colour?",
         "type_info": "Text"
       },
       {
         "ordinal": 15,
-        "name": "tag_published",
+        "name": "tag_published?",
         "type_info": "Bool"
       }
     ],
@@ -106,5 +106,5 @@
       false
     ]
   },
-  "hash": "265645eb232946de77fc56602796fe494b13ac1d4df926b3cf0850d34b7f65a7"
+  "hash": "53f7fdadbf35f91bc314b08f2249fa49815f988d7da160250b360966833fa73d"
 }

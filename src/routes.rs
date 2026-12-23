@@ -4,7 +4,7 @@ use crate::{
     handlers::{
         admin, admin_create_post, admin_delete_post, admin_edit_post, admin_new_post, admin_posts,
         admin_publish_post, admin_unpublish_post, admin_update_post, blog_post, home, login_page,
-        login_user, tags,
+        login_user, reviews, tags,
     },
     state::AppState,
 };
@@ -16,8 +16,9 @@ use axum::{
 pub fn public_routes() -> Router<AppState> {
     Router::new()
         .route(routes::HOME, get(home))
-        .route(routes::BLOG_POST, get(blog_post))
         .route(routes::TAGS, get(tags))
+        .route(routes::REVIEWS, get(reviews))
+        .route(routes::BLOG_POST, get(blog_post))
         .route(routes::LOGIN, get(login_page).post(login_user))
 }
 

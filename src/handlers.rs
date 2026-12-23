@@ -5,14 +5,14 @@ use crate::{
     models::{LoginForm, NewPost, UpdatePost},
     repository::{
         create_post, delete_post, find_user_by_email, get_all_posts_with_tags, get_all_tags,
-        get_post_by_id, get_posts_by_slug, get_published_posts_with_tags, increment_post_views,
-        publish_post, unpublish_post, update_post,
+        get_posts_by_slug, get_published_posts_with_tags, increment_post_views, publish_post,
+        unpublish_post, update_post,
     },
     state::AppState,
     templates::{
         AdminEditPostTemplate, AdminNewPostTemplate, AdminPostsTemplate, AdminTagOption,
         AdminTemplate, BaseTemplateContext, BlogPostTemplate, IndexTemplate, LoginTemplate,
-        TagsTemplate,
+        ReviewsTemplate, TagsTemplate,
     },
     utils::markdown_to_html,
 };
@@ -46,6 +46,8 @@ pub fn render_template<T: Template>(t: T) -> AppResult<Response> {
     Ok(Html(html).into_response())
 }
 
+// Main endpoints
+
 pub async fn home(State(state): State<AppState>) -> Result<Response, AppError> {
     let posts_with_tags = get_published_posts_with_tags(&state.db).await?;
 
@@ -75,6 +77,20 @@ pub async fn tags(State(state): State<AppState>) -> Result<Response, AppError> {
         tags,
     })
 }
+
+pub async fn reviews(State(state): State<AppState>) -> Result<Response, AppError> {
+    render_template(ReviewsTemplate {
+        base: BaseTemplateContext::build_base_context(
+            &state,
+            titles::REVIEWS,
+            descriptions::REVIEWS,
+            routes::TAGS,
+            icons::REVIEWS,
+        ),
+    })
+}
+
+// Card endpoints
 
 pub async fn blog_post(
     State(state): State<AppState>,
@@ -213,7 +229,7 @@ pub async fn admin_edit_post(
     Path(post_id): Path<Uuid>,
     State(state): State<AppState>,
 ) -> AppResult<Response> {
-    let post_with_tags = get_published_posts_with_tags(&state.db)
+    let post_with_tags = get_all_posts_with_tags(&state.db)
         .await?
         .into_iter()
         .find(|item| item.post.id == post_id)
@@ -232,16 +248,12 @@ pub async fn admin_edit_post(
         })
         .collect();
 
-    let post = get_post_by_id(&state.db, post_id)
-        .await?
-        .ok_or(AppError::NotFound)?;
-
     render_template(AdminEditPostTemplate {
         base: BaseTemplateContext::build_base_context(
             &state,
-            &post.title,
-            &post.meta_description,
-            &format!("/admin/posts/{}", post.id),
+            &post_with_tags.post.title,
+            &post_with_tags.post.meta_description,
+            &format!("/admin/posts/{}", post_with_tags.post.id),
             icons::BLOG,
         ),
         post: post_with_tags.post,

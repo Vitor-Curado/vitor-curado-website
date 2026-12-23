@@ -1,4 +1,4 @@
-use vitor_curado_website::{assets::Assets, error::AppResult};
+use vitorcurado_server::{assets::Assets, error::AppResult};
 
 fn main() -> AppResult<()> {
     Assets::new()?.generate_all_static_pages()

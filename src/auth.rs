@@ -6,11 +6,20 @@ use crate::{
 
 use argon2::{
     Argon2,
-    password_hash::{PasswordVerifier, phc::PasswordHash},
+    password_hash::{PasswordHasher, PasswordVerifier, phc::PasswordHash},
 };
+
 use axum::{body::Body, extract::State, http::Request, middleware::Next, response::Response};
 use tower_sessions::Session;
 use uuid::Uuid;
+
+pub fn hash_password(password: &str) -> Result<String, argon2::password_hash::Error> {
+    let password_hash = Argon2::default()
+        .hash_password(password.as_bytes())?
+        .to_string();
+
+    Ok(password_hash)
+}
 
 pub fn verify_password(password: &str, hash: &str) -> bool {
     let parsed_hash = match PasswordHash::new(hash) {

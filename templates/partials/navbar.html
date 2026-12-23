@@ -2,12 +2,20 @@
     <ul class="navbar-group navbar-left">
         <li>
             <a href="/" class="navbar-link">
-                <img
-                    src="/media/icons/{{ crate::constants::icons::HOME }}"
-                    alt="Home"
-                    class="navbar-icon"
-                >
+                <img src="/media/icons/{{ crate::constants::icons::HOME }}" alt="Home" class="navbar-icon">
                 Home
+            </a>
+        </li>
+        <li>
+            <a href="/tags" class="navbar-link">
+                <img src="/media/icons/{{ crate::constants::icons::TAGS }}" alt="Tags" class="navbar-icon">
+                Tags
+            </a>
+        </li>
+        <li>
+            <a href="/reviews" class="navbar-link">
+                <img src="/media/icons/{{ crate::constants::icons::REVIEWS }}" alt="Reviews" class="navbar-icon">
+                Reviews
             </a>
         </li>
         <li class="dropdown" data-dropdown>
@@ -45,15 +53,8 @@
             <ul class="dropdown-menu">
                 {% for theme in base.stuff.themes %}
                 <li>
-                    <button
-                        class="dropdown-link"
-                        data-theme="{{ theme.id }}"
-                    >
-                        <img
-                            src="/media/themes/{{ theme.icon }}"
-                            alt="{{ theme.name }}"
-                            class="navbar-icon"
-                        >
+                    <button class="dropdown-link" data-theme="{{ theme.id }}">
+                        <img src="/media/themes/{{ theme.icon }}" alt="{{ theme.name }}" class="navbar-icon">
 
                         {{ theme.name }}
                     </button>

@@ -1,10 +1,10 @@
 [package]
-name = "vitor-curado-website"
-default-run = "vitor-curado-website"
-version = "0.5.8"
+name = "vitorcurado-server"
+default-run = "vitorcurado-server"
+version = "0.5.9"
 edition = "2024"
 authors = ["Vitor Curado <vitorbmcurado@proton.me>"]
-description = "Vitor Curado's personal website, hopefully"
+description = "Vitor Curado's web server"
 repository = "https://github.com/Vitor-Curado/vitor-curado-website"
 
 [dependencies]
@@ -45,6 +45,10 @@ slug = "0.1"
 # --- Configuration ---
 dotenvy = "0.15.7"
 envy = "0.4"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+rpassword = "7"
 
 # --- Templates / content ---
 askama = "0.16.0"

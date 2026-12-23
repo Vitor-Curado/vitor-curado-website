@@ -190,6 +190,12 @@ pub struct TagsTemplate {
     pub tags: Vec<Tag>,
 }
 
+#[derive(Template)]
+#[template(path = "pages/reviews.html")]
+pub struct ReviewsTemplate {
+    pub base: BaseTemplateContext,
+}
+
 // Admin-related
 
 #[derive(Template)]

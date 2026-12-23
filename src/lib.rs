@@ -1,6 +1,7 @@
 pub mod assets;
 pub mod auth;
 pub mod bootstrap;
+pub mod cli;
 pub mod config;
 pub mod constants;
 pub mod cors;
